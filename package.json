@@ -1,0 +1,10 @@
+{
+  "name": "nwc-n8n-workflow-checker",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "A privacy-first browser tool for checking exported n8n workflow JSON.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
