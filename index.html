@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Check an exported n8n workflow JSON in your browser. Find broken connections, disconnected nodes, retry gaps, and possible exposed secrets without uploading your workflow.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NWC | n8n Workflow Checker">
+  <meta property="og:description" content="A private, browser-based n8n workflow checker. Your workflow stays on your device.">
+  <title>NWC | n8n Workflow Checker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Cpath d='M18 15h8l12 20V15h8v34h-8L26 29v20h-8z' fill='%236de4ca'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="NWC home"><span class="brand-icon" aria-hidden="true">N</span><span>NWC <small>n8n Workflow Checker</small></span></a>
+    <nav aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="README.md">Documentation</a><a href="LICENSE">License</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> LOCAL WORKFLOW REVIEW</div>
+      <h1>Find workflow issues<br><span>before they find you.</span></h1>
+      <p class="hero-copy">Review an exported n8n workflow for broken links, disconnected steps, retry gaps, and possible exposed secrets. The analysis runs in this browser. Your workflow is not uploaded.</p>
+      <div class="hero-tags"><span>🔒 Private by design</span><span>⚡ No account needed</span><span>🧩 Made for n8n JSON</span></div>
+    </section>
+
+    <section class="checker-card" aria-labelledby="checker-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">WORKFLOW CHECK</p><h2 id="checker-heading">Choose a workflow to review</h2></div>
+        <span class="local-badge"><span></span> Runs locally</span>
+      </div>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop an n8n workflow JSON file">
+        <input id="file-input" type="file" accept=".json,application/json" hidden>
+        <div class="upload-icon" aria-hidden="true">↥</div>
+        <strong>Drop your exported workflow JSON here</strong>
+        <span>or <button id="browse-button" class="text-button" type="button">browse files</button> · up to 5 MB</span>
+      </div>
+      <div class="divider"><span>OR PASTE WORKFLOW JSON</span></div>
+      <label class="sr-only" for="workflow-input">Workflow JSON</label>
+      <textarea id="workflow-input" spellcheck="false" placeholder='Paste an n8n workflow export here, for example: { "nodes": [], "connections": {} }'></textarea>
+      <div class="sample-row"><span>Try a sample:</span><button id="healthy-sample" class="link-button" type="button">Healthy workflow</button><button id="review-sample" class="link-button" type="button">Workflow with findings</button></div>
+      <div class="action-row"><p id="privacy-note">Your workflow stays in this browser tab. NWC does not send it to a server.</p><div><button id="clear-button" class="button secondary" type="button">Clear</button><button id="analyze-button" class="button primary" type="button">Check workflow <span aria-hidden="true">→</span></button></div></div>
+      <p id="input-error" class="input-error" role="alert" hidden></p>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" hidden>
+      <div class="results-header"><div><p class="eyebrow">ANALYSIS REPORT</p><h2 id="result-title">Workflow review</h2><p id="result-meta" class="muted"></p></div><button id="download-button" class="button secondary" type="button">↓ Download report</button></div>
+      <div id="summary-cards" class="summary-grid"></div>
+      <div class="findings-panel"><div class="findings-title"><div><h3>Findings</h3><p class="muted">Review each item and decide what applies to your workflow.</p></div><label class="filter-label" for="severity-filter">Show <select id="severity-filter"><option value="all">All findings</option><option value="error">Errors</option><option value="warning">Warnings</option><option value="suggestion">Suggestions</option><option value="info">Info</option></select></label></div><div id="findings-list"></div></div>
+      <p class="disclaimer">Static checks can identify common structural risks, but they cannot run your workflow or confirm every node’s behavior. Review findings before changing a production workflow.</p>
+    </section>
+
+    <section id="how-it-works" class="how-section">
+      <p class="eyebrow">SIMPLE BY DESIGN</p><h2>Review the structure. Keep control of your data.</h2>
+      <div class="how-grid"><article><span class="step-number">01</span><h3>Export from n8n</h3><p>Download your workflow as JSON from n8n. Use a copy with credentials removed if you plan to share the file.</p></article><article><span class="step-number">02</span><h3>Check it here</h3><p>Drop the file or paste its contents. NWC reads the JSON in your browser and checks its structure.</p></article><article><span class="step-number">03</span><h3>Review the report</h3><p>See findings by severity, inspect the explanation, and download a report that never includes detected secret values.</p></article></div>
+    </section>
+  </main>
+  <footer><span>NWC · n8n Workflow Checker</span><span>Source-available · PolyForm Noncommercial 1.0.0</span><a href="README.md">Read the guide</a></footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
