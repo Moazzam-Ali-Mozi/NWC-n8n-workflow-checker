@@ -116,6 +116,7 @@ $('#browse-button').addEventListener('click', () => fileInput.click());
 dropzone.addEventListener('click', event => { if (event.target.id !== 'browse-button') fileInput.click(); });
 dropzone.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); fileInput.click(); } });
 fileInput.addEventListener('change', event => readFile(event.target.files?.[0]));
+workflowInput.addEventListener('input', () => { currentFileName = ''; });
 for (const eventName of ['dragenter', 'dragover']) dropzone.addEventListener(eventName, event => { event.preventDefault(); dropzone.classList.add('dragging'); });
 for (const eventName of ['dragleave', 'drop']) dropzone.addEventListener(eventName, event => { event.preventDefault(); dropzone.classList.remove('dragging'); });
 dropzone.addEventListener('drop', event => readFile(event.dataTransfer?.files?.[0]));
