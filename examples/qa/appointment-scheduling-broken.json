@@ -1,0 +1,68 @@
+{
+  "name": "Appointment Scheduling Demo",
+  "nodes": [
+    {
+      "id": "nwc-1",
+      "name": "Start appointment test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nwc-2",
+      "name": "Prepare appointment details",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        220,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "nwc-3",
+      "name": "Send appointment confirmation",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    }
+  ],
+  "connections": {
+    "Start appointment test": {
+      "main": [
+        [
+          {
+            "node": "Prepare appointment details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare appointment details": {
+      "main": [
+        [
+          {
+            "node": "Missing appointment node",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

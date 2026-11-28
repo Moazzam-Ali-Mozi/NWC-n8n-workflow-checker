@@ -1,0 +1,92 @@
+{
+  "name": "New-Hire Onboarding Demo",
+  "nodes": [
+    {
+      "id": "nwc-1",
+      "name": "New employee record",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nwc-2",
+      "name": "Prepare onboarding checklist",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        220,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "nwc-3",
+      "name": "Create onboarding record",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    },
+    {
+      "id": "nwc-4",
+      "name": "Send welcome email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        660,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    }
+  ],
+  "connections": {
+    "New employee record": {
+      "main": [
+        [
+          {
+            "node": "Prepare onboarding checklist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare onboarding checklist": {
+      "main": [
+        [
+          {
+            "node": "Create onboarding record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create onboarding record": {
+      "main": [
+        [
+          {
+            "node": "Send welcome email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

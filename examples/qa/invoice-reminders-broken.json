@@ -1,0 +1,80 @@
+{
+  "name": "Invoice Reminder Demo",
+  "nodes": [
+    {
+      "id": "nwc-1",
+      "name": "Daily invoice schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nwc-2",
+      "name": "Read invoice rows",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        220,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    },
+    {
+      "id": "nwc-3",
+      "name": "Send invoice reminder",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    },
+    {
+      "id": "nwc-duplicate-name",
+      "name": "Read invoice rows",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        440,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "Daily invoice schedule": {
+      "main": [
+        [
+          {
+            "node": "Read invoice rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read invoice rows": {
+      "main": [
+        [
+          {
+            "node": "Send invoice reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "Daily Sales Report Demo",
+  "nodes": [
+    {
+      "id": "nwc-1",
+      "name": "Daily report schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nwc-2",
+      "name": "Build sales summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        220,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "nwc-3",
+      "name": "Email sales report",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Daily report schedule": {
+      "main": [
+        [
+          {
+            "node": "Build sales summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build sales summary": {
+      "main": [
+        [
+          {
+            "node": "Email sales report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

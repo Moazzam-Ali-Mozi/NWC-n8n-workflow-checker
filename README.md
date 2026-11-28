@@ -23,7 +23,9 @@ Then visit `http://localhost:8000`. No build step, package installation, account
 5. Download the JSON report if you want to keep a record. The report includes finding locations and descriptions, never matched secret values.
 6. Fix relevant issues in n8n, test the workflow there, and export it again if you want another static review.
 
-Use **Healthy workflow** and **Workflow with findings** to try the checker without your own workflow.
+Use the QA sample selector to try ten synthetic workflow scenarios. Each scenario has a clean version and a paired version with an intentional defect. The [QA test matrix](docs/qa-test-matrix.md) lists the expected issue in each broken version.
+
+The repository also includes 20 matching JSON fixtures in `examples/qa/`. These are static-checker QA examples, not production-ready automations. Regenerate them from the scenario source with `npm run export:qa`.
 
 ## What it checks
 
@@ -60,6 +62,10 @@ src/styles.css             Responsive, dependency-free styling
 tests/analyzer.test.js      Automated rule tests
 docs/architecture.md        Data flow and rule design
 examples/                   Safe synthetic example workflows
+examples/qa/                 Ten clean and ten intentionally broken QA fixtures
+src/qa-samples.js             Scenario definitions shared by the live UI and tests
+scripts/export-qa-fixtures.js Generate standalone QA JSON files
+docs/qa-test-matrix.md         Expected results for the ten scenario pairs
 LICENSE                     PolyForm Noncommercial License 1.0.0
 ```
 
@@ -81,6 +87,8 @@ Requires Node.js 18 or newer. There are no third-party dependencies.
 ```bash
 npm test
 ```
+
+The automated suite checks all ten clean workflows and all ten intentionally broken variants, in addition to the core analyzer tests.
 
 ## Publish as a static site
 

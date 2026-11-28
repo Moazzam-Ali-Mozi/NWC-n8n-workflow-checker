@@ -1,0 +1,68 @@
+{
+  "name": "Support Ticket Routing Demo",
+  "nodes": [
+    {
+      "id": "nwc-1",
+      "name": "New support ticket",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nwc-2",
+      "name": "Add ticket priority",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        220,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "nwc-3",
+      "name": "Post ticket to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    }
+  ],
+  "connections": {
+    "New support ticket": {
+      "main": [
+        [
+          {
+            "node": "Add ticket priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add ticket priority": {
+      "main": [
+        [
+          {
+            "node": "Post ticket to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

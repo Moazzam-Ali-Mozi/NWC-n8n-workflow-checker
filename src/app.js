@@ -1,5 +1,5 @@
 import { analyzeWorkflow } from './analyzer.js';
-import { healthyWorkflow, reviewWorkflow } from './samples.js';
+import { qaWorkflows } from './qa-samples.js';
 
 const $ = selector => document.querySelector(selector);
 const fileInput = $('#file-input');
@@ -112,6 +112,30 @@ function downloadReport() {
   URL.revokeObjectURL(url);
 }
 
+const qaSampleSelect = $('#qa-sample-select');
+for (const sample of qaWorkflows) {
+  const option = document.createElement('option');
+  option.value = sample.slug;
+  option.textContent = sample.title;
+  qaSampleSelect.append(option);
+}
+
+function selectedQaSample() {
+  return qaWorkflows.find(sample => sample.slug === qaSampleSelect.value) || qaWorkflows[0];
+}
+
+function showQaDescription() {
+  const sample = selectedQaSample();
+  $('#qa-sample-description').textContent = sample.summary;
+}
+
+function loadQaWorkflow(variant) {
+  const sample = selectedQaSample();
+  const filename = `${sample.slug}-${variant}.json`;
+  setWorkflowText(JSON.stringify(sample[variant], null, 2), filename);
+  showQaDescription();
+}
+
 $('#browse-button').addEventListener('click', () => fileInput.click());
 dropzone.addEventListener('click', event => { if (event.target.id !== 'browse-button') fileInput.click(); });
 dropzone.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); fileInput.click(); } });
@@ -123,8 +147,10 @@ dropzone.addEventListener('drop', event => readFile(event.dataTransfer?.files?.[
 $('#analyze-button').addEventListener('click', analyze);
 $('#download-button').addEventListener('click', downloadReport);
 $('#severity-filter').addEventListener('change', renderFindings);
-$('#healthy-sample').addEventListener('click', () => setWorkflowText(JSON.stringify(healthyWorkflow, null, 2), 'healthy-sample.json'));
-$('#review-sample').addEventListener('click', () => setWorkflowText(JSON.stringify(reviewWorkflow, null, 2), 'sample-with-findings.json'));
+qaSampleSelect.addEventListener('change', showQaDescription);
+$('#load-good-sample').addEventListener('click', () => loadQaWorkflow('good'));
+$('#load-broken-sample').addEventListener('click', () => loadQaWorkflow('broken'));
+showQaDescription();
 $('#clear-button').addEventListener('click', () => {
   workflowInput.value = '';
   fileInput.value = '';

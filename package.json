@@ -5,6 +5,7 @@
   "type": "module",
   "description": "A privacy-first browser tool for checking exported n8n workflow JSON.",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "export:qa": "node scripts/export-qa-fixtures.js"
   }
 }

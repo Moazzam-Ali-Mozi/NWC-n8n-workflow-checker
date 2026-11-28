@@ -1,0 +1,69 @@
+{
+  "name": "Customer Feedback Demo",
+  "nodes": [
+    {
+      "id": "nwc-1",
+      "name": "New feedback",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nwc-2",
+      "name": "Classify feedback",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        220,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    },
+    {
+      "id": "nwc-1",
+      "name": "Save feedback result",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    }
+  ],
+  "connections": {
+    "New feedback": {
+      "main": [
+        [
+          {
+            "node": "Classify feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify feedback": {
+      "main": [
+        [
+          {
+            "node": "Save feedback result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

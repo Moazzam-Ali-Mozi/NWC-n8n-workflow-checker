@@ -40,7 +40,8 @@
       <div class="divider"><span>OR PASTE WORKFLOW JSON</span></div>
       <label class="sr-only" for="workflow-input">Workflow JSON</label>
       <textarea id="workflow-input" spellcheck="false" placeholder='Paste an n8n workflow export here, for example: { "nodes": [], "connections": {} }'></textarea>
-      <div class="sample-row"><span>Try a sample:</span><button id="healthy-sample" class="link-button" type="button">Healthy workflow</button><button id="review-sample" class="link-button" type="button">Workflow with findings</button></div>
+      <div class="sample-row qa-controls"><label for="qa-sample-select">Try one of 10 QA workflows:</label><select id="qa-sample-select" aria-label="Choose a QA workflow"></select><button id="load-good-sample" class="link-button" type="button">Load clean version</button><button id="load-broken-sample" class="link-button" type="button">Load broken version</button></div>
+      <p id="qa-sample-description" class="sample-description" aria-live="polite"></p>
       <div class="action-row"><p id="privacy-note">Your workflow stays in this browser tab. NWC does not send it to a server.</p><div><button id="clear-button" class="button secondary" type="button">Clear</button><button id="analyze-button" class="button primary" type="button">Check workflow <span aria-hidden="true">→</span></button></div></div>
       <p id="input-error" class="input-error" role="alert" hidden></p>
     </section>

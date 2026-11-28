@@ -1,0 +1,69 @@
+{
+  "name": "Low Stock Alert Demo",
+  "nodes": [
+    {
+      "id": "nwc-1",
+      "name": "Inventory check schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nwc-2",
+      "name": "Get current inventory",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        220,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    },
+    {
+      "id": "nwc-3",
+      "name": "Notify inventory channel",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    }
+  ],
+  "connections": {
+    "Inventory check schedule": {
+      "main": [
+        [
+          {
+            "node": "Get current inventory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get current inventory": {
+      "main": [
+        [
+          {
+            "node": "Notify inventory channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

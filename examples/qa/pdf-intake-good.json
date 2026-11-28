@@ -1,0 +1,67 @@
+{
+  "name": "PDF Intake Demo",
+  "nodes": [
+    {
+      "id": "nwc-1",
+      "name": "PDF submission form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nwc-2",
+      "name": "Extract document text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        220,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "nwc-3",
+      "name": "Prepare review record",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "PDF submission form": {
+      "main": [
+        [
+          {
+            "node": "Extract document text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract document text": {
+      "main": [
+        [
+          {
+            "node": "Prepare review record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
